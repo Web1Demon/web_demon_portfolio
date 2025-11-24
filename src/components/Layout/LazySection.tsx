@@ -1,5 +1,5 @@
-import React, { ReactNode, Suspense } from 'react';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
+import React, { type ReactNode, Suspense } from 'react';
+import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
 
 interface LazySectionProps {
   children: ReactNode;

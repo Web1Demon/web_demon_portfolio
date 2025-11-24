@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '../Visuals/LanguageSwitcher';
+import ThemeSwitcher from '../Visuals/ThemeSwitcher';
+import Logo from '../Visuals/Logo';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -34,8 +36,8 @@ const Header: React.FC = () => {
       }`}
     >
       <div className="container-custom flex justify-between items-center">
-        <a href="#" className="text-2xl font-bold tracking-tighter hover:text-gray-300 transition-colors">
-          WD.
+        <a href="#" className="hover:opacity-80 transition-opacity">
+          <Logo className="w-40 h-10 text-primary" />
         </a>
 
         {/* Desktop Nav */}
@@ -45,20 +47,24 @@ const Header: React.FC = () => {
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-sm font-medium hover:text-white transition-colors ${isScrolled ? 'text-[#66d9ed]' : 'text-gray-400'}`}
+                className={`text-sm font-medium hover:text-primary transition-colors ${isScrolled ? 'text-primary font-bold' : 'text-secondary'}`}
               >
                 {link.name}
               </a>
             ))}
           </nav>
-          <LanguageSwitcher />
+          <div className="flex items-center space-x-4">
+            <ThemeSwitcher />
+            <LanguageSwitcher />
+          </div>
         </div>
 
         {/* Mobile Menu Button */}
         <div className="md:hidden flex items-center space-x-4">
+          <ThemeSwitcher />
           <LanguageSwitcher />
           <button
-            className="text-white focus:outline-none"
+            className="text-primary focus:outline-none"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             <svg
@@ -92,7 +98,7 @@ const Header: React.FC = () => {
                 <a
                   key={link.name}
                   href={link.href}
-                  className="text-gray-300 hover:text-white block"
+                  className="text-secondary hover:text-primary block"
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.name}

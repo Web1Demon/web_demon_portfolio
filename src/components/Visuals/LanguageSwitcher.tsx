@@ -26,7 +26,7 @@ const LanguageSwitcher: React.FC = () => {
     <div className="relative z-50">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center space-x-2 bg-white/10 hover:bg-white/20 px-3 py-2 rounded-lg transition-colors text-sm text-white border border-white/10"
+        className="flex items-center space-x-2 bg-primary/10 hover:bg-primary/20 px-3 py-2 rounded-lg transition-colors text-sm text-primary border border-primary/10"
       >
         <span>{currentLanguage.flag}</span>
         <span className="uppercase">{currentLanguage.code}</span>
@@ -46,14 +46,14 @@ const LanguageSwitcher: React.FC = () => {
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="absolute right-0 mt-2 w-48 bg-dark-surface border border-white/10 rounded-lg shadow-xl overflow-hidden"
+            className="absolute right-0 mt-2 w-48 bg-dark-surface border border-primary/10 rounded-lg shadow-xl overflow-hidden"
           >
             {languages.map((lang) => (
               <button
                 key={lang.code}
                 onClick={() => changeLanguage(lang.code)}
-                className={`w-full text-left px-4 py-3 text-sm hover:bg-white/5 flex items-center space-x-3 transition-colors ${
-                  i18n.language === lang.code ? 'text-green-400 bg-white/5' : 'text-gray-300'
+                className={`w-full text-left px-4 py-3 text-sm hover:bg-primary/5 flex items-center space-x-3 transition-colors ${
+                  i18n.language === lang.code ? 'text-green-400 bg-primary/5' : 'text-secondary'
                 }`}
               >
                 <span>{lang.flag}</span>

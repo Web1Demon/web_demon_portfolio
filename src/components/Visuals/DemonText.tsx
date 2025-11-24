@@ -12,7 +12,7 @@ const DemonText: React.FC = () => {
         style={{ x, opacity }}
         className="whitespace-nowrap"
       >
-        <h2 className="text-[12vw] font-cyber font-black text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-black stroke-white leading-none select-none" style={{ WebkitTextStroke: '1px rgba(255,255,255,0.1)' }}>
+        <h2 className="text-[12vw] font-cyber font-black text-transparent bg-clip-text bg-gradient-to-r from-gray-800 to-black stroke-primary leading-none select-none" style={{ WebkitTextStroke: '1px rgba(var(--color-primary), 0.1)' }}>
           WEB DEMON WEB DEMON
         </h2>
       </motion.div>

@@ -1,4 +1,7 @@
 
+import { ThemeProvider } from './context/ThemeContext';
+import LanguageNotification from './components/Visuals/LanguageNotification';
+
 import Header from './components/Layout/Header';
 import Footer from './components/Layout/Footer';
 import Background from './components/Layout/Background';
@@ -14,23 +17,26 @@ import ScrollToTop from './components/Visuals/ScrollToTop';
 
 function App() {
   return (
-    <div className="relative min-h-screen text-white">
-      <Background />
-      <MouseFollower />
-      <ScrollToTop />
-      <Header />
-      
-      <main>
-        <Hero />
-        <Expertise />
-        <Work />
-        <Experience />
-        <DemonText />
-        <Contact />
-      </main>
-      
-      <Footer />
-    </div>
+    <ThemeProvider>
+      <div className="relative min-h-screen text-primary transition-colors duration-300">
+        <Background />
+        <MouseFollower />
+        <ScrollToTop />
+        <Header />
+        
+        <main>
+          <Hero />
+          <Expertise />
+          <Work />
+          <Experience />
+          <DemonText />
+          <Contact />
+        </main>
+        
+        <Footer />
+        <LanguageNotification />
+      </div>
+    </ThemeProvider>
   );
 }
 

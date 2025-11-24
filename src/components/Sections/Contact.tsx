@@ -40,8 +40,8 @@ const Contact: React.FC = () => {
       });
   };
 
-  const inputClasses = "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-transparent focus:outline-none focus:border-green-400 focus:bg-white/10 transition-all peer";
-  const labelClasses = "absolute left-4 top-3 text-gray-400 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-3 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-green-400 peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-green-400 pointer-events-none";
+  const inputClasses = "w-full bg-primary/5 border border-primary/10 rounded-lg px-4 py-3 text-primary placeholder-transparent focus:outline-none focus:border-green-400 focus:bg-primary/10 transition-all peer";
+  const labelClasses = "absolute left-4 top-3 text-secondary text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-secondary peer-placeholder-shown:top-3 peer-focus:-top-6 peer-focus:text-xs peer-focus:text-green-400 peer-[:not(:placeholder-shown)]:-top-6 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:text-green-400 pointer-events-none";
 
   return (
     <section id="contact" className="py-24 bg-dark-bg relative overflow-hidden">
@@ -53,8 +53,8 @@ const Contact: React.FC = () => {
           className="text-center mb-16"
         >
           <h2 className="text-sm font-mono text-green-400 mb-4">{t('contact.subtitle')}</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">{t('contact.title')}</h3>
-          <p className="text-gray-400 max-w-xl mx-auto text-lg">
+          <h3 className="text-4xl md:text-5xl font-bold text-primary mb-6">{t('contact.title')}</h3>
+          <p className="text-secondary max-w-xl mx-auto text-lg">
             {t('contact.description')}
           </p>
         </motion.div>
@@ -63,7 +63,7 @@ const Contact: React.FC = () => {
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
-          className="bg-dark-surface p-8 md:p-12 rounded-2xl border border-white/5 shadow-2xl relative overflow-hidden"
+          className="bg-dark-surface p-8 md:p-12 rounded-2xl border border-primary/5 shadow-2xl relative overflow-hidden"
         >
           {/* Decorative glow */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-1 bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-50" />

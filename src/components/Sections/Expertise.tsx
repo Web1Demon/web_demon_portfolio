@@ -49,7 +49,7 @@ const Expertise: React.FC = () => {
                 viewport={{ once: true }}
                 className="text-3xl md:text-4xl font-bold mb-6 flex items-center"
               >
-                <span className="text-sm font-mono text-gray-500 mr-4">01.</span>
+                <span className="text-sm font-mono text-secondary mr-4">01.</span>
                 {t('expertise.title')}
               </motion.h2>
             </div>
@@ -63,24 +63,24 @@ const Expertise: React.FC = () => {
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1, duration: 0.5 }}
                   onClick={() => setSelectedExpertise(selectedExpertise === index ? null : index)}
-                  whileHover={{ x: 10, backgroundColor: 'rgba(255, 255, 255, 0.03)' }}
+                  whileHover={{ x: 10, backgroundColor: 'rgba(var(--color-primary), 0.03)' }}
                   className={`bg-dark-surface p-8 border transition-all group rounded-lg cursor-pointer ${
-                    selectedExpertise === index ? 'border-green-500/50 bg-white/5' : 'border-white/5 hover:border-white/20'
+                    selectedExpertise === index ? 'border-green-500/50 bg-primary/5' : 'border-primary/5 hover:border-primary/20'
                   }`}
                 >
                   <div className="flex items-start justify-between mb-4">
                     <h3 className={`text-xl font-bold transition-colors ${
-                      selectedExpertise === index ? 'text-green-400' : 'text-white group-hover:text-green-400'
+                      selectedExpertise === index ? 'text-green-400' : 'text-primary group-hover:text-green-400'
                     }`}>
                       {t(`expertise.items.${key}.title`)}
                     </h3>
                     <span className={`transition-colors text-2xl ${
-                      selectedExpertise === index ? 'text-green-400 rotate-90' : 'text-gray-600 group-hover:text-white'
+                      selectedExpertise === index ? 'text-green-400 rotate-90' : 'text-secondary group-hover:text-primary'
                     }`}>
                       &rarr;
                     </span>
                   </div>
-                  <p className="text-gray-400 leading-relaxed">
+                  <p className="text-secondary leading-relaxed">
                     {t(`expertise.items.${key}.description`)}
                   </p>
                 </motion.div>
@@ -110,7 +110,7 @@ const Expertise: React.FC = () => {
                 </div>
                 
                 <div className="columns-1 gap-8 text-lg leading-relaxed text-justify">
-                  <p className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-3 first-letter:mt-[-10px]">
+                  <p className="text-secondary leading-relaxed first-letter:text-4xl first-letter:font-bold first-letter:text-primary first-letter:mr-1 first-letter:float-left first-letter:-mt-2.5">
                     {t(`expertise.items.${expertiseKeys[selectedExpertise]}.details`)}
                   </p>
                 </div>

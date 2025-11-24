@@ -1,15 +1,66 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-cyber: 'Orbitron', system-ui, sans-serif;
+:root {
+  /* Default (Geometric) */
   --color-dark-bg: #111111;
   --color-dark-surface: #1a1a1a;
   --color-brown-bg: #2a2420;
   --color-primary: #ffffff;
   --color-secondary: #888888;
   --color-accent: #333333;
+  --color-grid: rgba(255, 255, 255, 0.1);
+}
+
+.theme-light {
+  --color-dark-bg: #f5f5f5;
+  --color-dark-surface: #ffffff;
+  --color-brown-bg: #e5e5e5;
+  --color-primary: #111111;
+  --color-secondary: #555555;
+  --color-accent: #dddddd;
+  --color-grid: rgba(0, 0, 0, 0.1);
+}
+
+.theme-nebula {
+  --color-dark-bg: #0f0c29;
+  --color-dark-surface: #1a163a;
+  --color-brown-bg: #302b63;
+  --color-primary: #e0e0ff;
+  --color-secondary: #a0a0cc;
+  --color-accent: #4a4a8a;
+  --color-grid: rgba(100, 100, 255, 0.15);
+}
+
+.theme-matrix {
+  --color-dark-bg: #000800;
+  --color-dark-surface: #001100;
+  --color-brown-bg: #001a00;
+  --color-primary: #00ff41;
+  --color-secondary: #008f11;
+  --color-accent: #003b00;
+  --color-grid: rgba(0, 255, 0, 0.15);
+}
+
+.theme-camo {
+  --color-dark-bg: #1a1c16;
+  --color-dark-surface: #262920;
+  --color-brown-bg: #3a332a;
+  --color-primary: #e8e8d8;
+  --color-secondary: #8f9180;
+  --color-accent: #4b5320;
+  --color-grid: rgba(75, 83, 32, 0.15);
+}
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-cyber: 'Orbitron', system-ui, sans-serif;
+  --color-dark-bg: var(--color-dark-bg);
+  --color-dark-surface: var(--color-dark-surface);
+  --color-brown-bg: var(--color-brown-bg);
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
 }
 
 @layer base {
@@ -32,6 +83,7 @@
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-linear-to-r from-white to-gray-500;
+    @apply bg-clip-text text-transparent;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   }
 }

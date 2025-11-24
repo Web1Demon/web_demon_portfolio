@@ -23,7 +23,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2, duration: 0.8 }}
-            className="text-lg md:text-xl text-gray-400 mb-4 font-mono"
+            className="text-lg md:text-xl text-secondary mb-4 font-mono"
           >
             {t('hero.greeting')}
           </motion.h2>
@@ -32,7 +32,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.8 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 text-white font-cyber"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-6 text-primary font-cyber"
           >
             {t('hero.title')}
           </motion.h1>
@@ -41,7 +41,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6, duration: 0.8 }}
-            className="text-3xl md:text-5xl lg:text-6xl font-bold text-white mb-8 font-display whitespace-pre-line"
+            className="text-3xl md:text-5xl lg:text-6xl font-bold text-primary mb-8 font-display whitespace-pre-line"
           >
             {t('hero.subtitle')}
           </motion.h2>
@@ -50,7 +50,7 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.8, duration: 0.8 }}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed mb-12"
+            className="text-lg md:text-xl text-secondary max-w-2xl leading-relaxed mb-12"
           >
             {t('hero.description')}
           </motion.p>

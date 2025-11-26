@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import { useTranslation } from 'react-i18next';
 
+import SendingOverlay from '../Visuals/SendingOverlay';
+
 const Contact: React.FC = () => {
   const [formState, setFormState] = useState({ name: '', email: '', message: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -15,15 +17,18 @@ const Contact: React.FC = () => {
     
     // EmailJS configuration
     // TODO: Replace these with your actual EmailJS credentials from https://www.emailjs.com/
-    const serviceId = 'YOUR_SERVICE_ID';
-    const templateId = 'YOUR_TEMPLATE_ID';
-    const publicKey = 'YOUR_PUBLIC_KEY';
+    const serviceId = 'service_q061wio';
+    const templateId = 'template_goy7y36';
+    const publicKey = '7hbHJljQTLtTgv88S';
     
     const templateParams = {
       from_name: formState.name,
       from_email: formState.email,
       message: formState.message,
-      to_email: 'amahandy11@gmail.com'
+      to_email: 'amahandy11@gmail.com',
+      date: new Date().toLocaleString(),
+      subject: 'New Contact Form Submission',
+      date_year: new Date().getFullYear()
     };
 
     emailjs.send(serviceId, templateId, templateParams, publicKey)
@@ -45,6 +50,11 @@ const Contact: React.FC = () => {
 
   return (
     <section id="contact" className="py-24 bg-dark-bg relative overflow-hidden">
+      <SendingOverlay 
+        isSubmitting={isSubmitting} 
+        isSubmitted={isSubmitted} 
+        formData={formState} 
+      />
       <div className="container-custom max-w-4xl relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}

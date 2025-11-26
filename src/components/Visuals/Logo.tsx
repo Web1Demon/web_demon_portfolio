@@ -7,7 +7,7 @@ const Logo: React.FC<{ className?: string }> = ({ className = "w-40 h-10" }) => 
       className={className}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-    >
+    >  
       <svg 
         viewBox="0 0 300 60" 
         fill="none" 
